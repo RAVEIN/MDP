@@ -119,10 +119,7 @@
 
         <TextView
             android:id="@+id/textSkinGreen"
-            android:layout_width="wrap_con
-
-
-tent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Зелёный: 85" />
 
