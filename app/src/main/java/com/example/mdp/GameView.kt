@@ -85,7 +85,7 @@ class GameView @JvmOverloads constructor(
 
     private var goldenBugElapsedSeconds = 0f
 
-    private val goldenBugIntervalSeconds = 10f
+    private val goldenBugIntervalSeconds = 20f
 
     private var tiltX = 0f
     private var tiltY = 0f
