@@ -2,117 +2,226 @@
 
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-
         android:orientation="vertical"
-
         android:padding="20dp">
 
+        <!-- СТАРЫЕ НАСТРОЙКИ ИГРЫ -->
 
         <TextView
             android:id="@+id/textGameSpeed"
-
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-
             android:text="Скорость игры: 5"
-
             android:textSize="18sp" />
-
 
         <SeekBar
             android:id="@+id/seekGameSpeed"
-
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
             android:min="1"
             android:max="10"
-
             android:progress="5" />
-
 
         <TextView
             android:id="@+id/textMaxBugs"
-
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-
             android:layout_marginTop="24dp"
-
             android:text="Максимум жуков: 10"
-
             android:textSize="18sp" />
-
 
         <SeekBar
             android:id="@+id/seekMaxBugs"
-
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
             android:min="1"
             android:max="20"
-
             android:progress="10" />
-
 
         <TextView
             android:id="@+id/textBonusInterval"
-
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-
             android:layout_marginTop="24dp"
-
             android:text="Интервал бонусов: 15 сек."
-
             android:textSize="18sp" />
-
 
         <SeekBar
             android:id="@+id/seekBonusInterval"
-
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
             android:min="5"
             android:max="60"
-
             android:progress="15" />
-
 
         <TextView
             android:id="@+id/textRoundDuration"
-
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-
             android:layout_marginTop="24dp"
-
             android:text="Длительность раунда: 60 сек."
-
             android:textSize="18sp" />
-
 
         <SeekBar
             android:id="@+id/seekRoundDuration"
-
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
             android:min="10"
             android:max="100"
-
             android:progress="60" />
 
+        <!-- РАЗДЕЛИТЕЛЬ -->
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="24dp"
+            android:background="#808080" />
+
+        <!-- РЕДАКТОР СКИНОВ -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Редактор скинов жуков"
+            android:textStyle="bold"
+            android:textSize="22sp" />
+
+        <EditText
+            android:id="@+id/editSkinName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="Название набора"
+            android:inputType="text" />
+
+        <TextView
+            android:id="@+id/textSkinRed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Красный: 121" />
+
+        <SeekBar
+            android:id="@+id/seekSkinRed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:min="0"
+            android:max="255"
+            android:progress="121" />
+
+        <TextView
+            android:id="@+id/textSkinGreen"
+            android:layout_width="wrap_con
+
+
+tent"
+            android:layout_height="wrap_content"
+            android:text="Зелёный: 85" />
+
+        <SeekBar
+            android:id="@+id/seekSkinGreen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:min="0"
+            android:max="255"
+            android:progress="85" />
+
+        <TextView
+            android:id="@+id/textSkinBlue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Синий: 72" />
+
+        <SeekBar
+            android:id="@+id/seekSkinBlue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:min="0"
+            android:max="255"
+            android:progress="72" />
+
+        <View
+            android:id="@+id/viewSkinColorPreview"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="#795548" />
+
+        <TextView
+            android:id="@+id/textSkinSize"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Размер жуков: 100%" />
+
+        <SeekBar
+            android:id="@+id/seekSkinSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:min="50"
+            android:max="150"
+            android:progress="100" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Текстура" />
+
+        <Spinner
+            android:id="@+id/spinnerSkinTexture"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Характер" />
+
+        <Spinner
+            android:id="@+id/spinnerSkinMood"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/buttonSaveSkin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Сохранить набор" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Сохранённые наборы" />
+
+        <Spinner
+            android:id="@+id/spinnerSavedSkins"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/buttonApplySkin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Применить выбранный набор" />
+
+        <Button
+            android:id="@+id/buttonDeleteSkin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Удалить выбранный набор" />
 
     </LinearLayout>
 
