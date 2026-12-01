@@ -14,6 +14,9 @@ import kotlin.random.Random
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import kotlin.math.roundToInt
+import android.graphics.LinearGradient
+import android.graphics.PorterDuffXfermode
+import android.graphics.Shader
 
 
 class GameView @JvmOverloads constructor(
@@ -36,6 +39,18 @@ class GameView @JvmOverloads constructor(
         strokeWidth = 8f
         strokeCap = Paint.Cap.ROUND
     }
+    private val customTintPaint =
+        Paint(
+            Paint.ANTI_ALIAS_FLAG
+        )
+
+    private val gradientPaint =
+        Paint(
+            Paint.ANTI_ALIAS_FLAG
+        )
+
+    private var skinPreset =
+        BugSkinPreset.DEFAULT
     private val goldenBugPaint =
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
 
@@ -297,17 +312,34 @@ class GameView @JvmOverloads constructor(
             bonusSignPaint
         )
     }
-    private fun drawBugs(canvas: Canvas) {
+    private fun drawBugs(
+        canvas: Canvas
+    ) {
 
         bugs.forEach { bug ->
 
             val bitmap =
-                getBitmap(bug.imageResource)
+                getBitmap(
+                    bug.imageResource
+                )
+
+
+            val resolvedSkin =
+                BugSkinResolver.resolve(
+                    bug.type,
+                    skinPreset
+                )
 
 
             val bugSize =
                 bug.size *
-                        minOf(width, height)
+                        resolvedSkin
+                            .sizeMultiplier *
+                        minOf(
+                            width,
+                            height
+                        )
+
 
             val pixelX =
                 bug.x * width
@@ -316,45 +348,177 @@ class GameView @JvmOverloads constructor(
                 bug.y * height
 
 
-            val left =
-                pixelX -
-                        bugSize / 2f
+            val destination =
+                RectF(
 
-            val top =
-                pixelY -
-                        bugSize / 2f
+                    pixelX -
+                            bugSize / 2f,
 
-            val right =
-                pixelX +
-                        bugSize / 2f
+                    pixelY -
+                            bugSize / 2f,
 
-            val bottom =
-                pixelY +
-                        bugSize / 2f
+                    pixelX +
+                            bugSize / 2f,
+
+                    pixelY +
+                            bugSize / 2f
+                )
 
 
-            val destination = RectF(
-                left,
-                top,
-                right,
-                bottom
+            drawBugBitmap(
+                canvas =
+                    canvas,
+
+                bitmap =
+                    bitmap,
+
+                destination =
+                    destination,
+
+                bug =
+                    bug,
+
+                skin =
+                    resolvedSkin
             )
+        }
+    }
 
+    private fun drawBugBitmap(
+        canvas: Canvas,
+        bitmap: Bitmap,
+        destination: RectF,
+        bug: Bug,
+        skin: ResolvedBugSkin
+    ) {
 
-            val paint =
-                if (bug.type == BugType.GOLDEN) {
-                    goldenBugPaint
-                } else {
-                    null
-                }
+        if (
+            bug.type ==
+            BugType.GOLDEN
+        ) {
 
             canvas.drawBitmap(
                 bitmap,
                 null,
                 destination,
-                paint
+                goldenBugPaint
             )
+
+            return
         }
+
+        when (
+            skin.texture
+        ) {
+
+            BugTexture.ORIGINAL -> {
+
+                canvas.drawBitmap(
+                    bitmap,
+                    null,
+                    destination,
+                    null
+                )
+            }
+
+            BugTexture.TINT -> {
+
+                customTintPaint
+                    .colorFilter =
+
+                    PorterDuffColorFilter(
+                        skin.color,
+                        PorterDuff.Mode.SRC_ATOP
+                    )
+
+
+                canvas.drawBitmap(
+                    bitmap,
+                    null,
+                    destination,
+                    customTintPaint
+                )
+
+
+                customTintPaint
+                    .colorFilter =
+                    null
+            }
+
+
+            BugTexture.GRADIENT -> {
+
+                val layer =
+                    canvas.saveLayer(
+                        destination,
+                        null
+                    )
+
+
+                canvas.drawBitmap(
+                    bitmap,
+                    null,
+                    destination,
+                    null
+                )
+
+                gradientPaint.shader =
+                    LinearGradient(
+
+                        destination.left,
+                        destination.top,
+
+                        destination.right,
+                        destination.bottom,
+
+                        skin.color,
+
+                        lighterColor(
+                            skin.color
+                        ),
+
+                        Shader.TileMode.CLAMP
+                    )
+
+
+                gradientPaint.xfermode =
+                    PorterDuffXfermode(
+                        PorterDuff.Mode.SRC_ATOP
+                    )
+
+
+                canvas.drawRect(
+                    destination,
+                    gradientPaint
+                )
+
+
+                gradientPaint.shader =
+                    null
+
+                gradientPaint.xfermode =
+                    null
+
+
+                canvas.restoreToCount(
+                    layer
+                )
+            }
+        }
+    }
+
+    private fun lighterColor(
+        color: Int
+    ): Int {
+
+        return Color.rgb(
+
+            (Color.red(color) + 255) / 2,
+
+            (Color.green(color) + 255) / 2,
+
+            (Color.blue(color) + 255) / 2
+        )
     }
 
 
@@ -389,9 +553,20 @@ class GameView @JvmOverloads constructor(
 
         for (bug in bugs.reversed()) {
 
+            val resolvedSkin =
+                BugSkinResolver.resolve(
+                    bug.type,
+                    skinPreset
+                )
+
             val bugSize =
                 bug.size *
-                        minOf(width, height)
+                        resolvedSkin
+                            .sizeMultiplier *
+                        minOf(
+                            width,
+                            height
+                        )
 
 
             val pixelX =
@@ -502,6 +677,15 @@ class GameView @JvmOverloads constructor(
         tiltEnabled = true
     }
 
+    fun setSkinPreset(
+        preset: BugSkinPreset
+    ) {
+
+        skinPreset =
+            preset
+
+        invalidate()
+    }
     fun resetTilt() {
         tiltX = 0f
         tiltY = 0f

@@ -194,6 +194,7 @@ class GameFragment : Fragment(R.layout.fragment_game), SensorEventListener {
     private fun startGameView(
         settings: GameSettings
     ) {
+        applyActiveBugSkin()
 
         gameView.startGame(
             bugCount =
@@ -244,6 +245,8 @@ class GameFragment : Fragment(R.layout.fragment_game), SensorEventListener {
             loadGameSettings()
 
         showGameScreen()
+
+        applyActiveBugSkin()
 
         val savedBugs =
             gameViewModel.savedBugs
@@ -416,6 +419,12 @@ class GameFragment : Fragment(R.layout.fragment_game), SensorEventListener {
 
         super.onResume()
 
+        if (
+            ::gameView.isInitialized
+        ) {
+            applyActiveBugSkin()
+        }
+
         if (gameViewModel.tiltEnabled) {
             startTiltSensor()
         }
@@ -486,6 +495,19 @@ class GameFragment : Fragment(R.layout.fragment_game), SensorEventListener {
         super.onDestroyView()
     }
 
+    private fun applyActiveBugSkin() {
+
+        val preset =
+            BugSkinStorage(
+                requireContext()
+            )
+                .getActivePreset()
+
+
+        gameView.setSkinPreset(
+            preset
+        )
+    }
     private fun loadGameSettings(): GameSettings {
 
         return GameSettingsStorage(
