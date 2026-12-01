@@ -45,9 +45,25 @@ class GameView @JvmOverloads constructor(
         )
 
     private val gradientPaint =
+        Paint(Paint.ANTI_ALIAS_FLAG )
+    private val moodPaint =
         Paint(
             Paint.ANTI_ALIAS_FLAG
-        )
+        ).apply {
+
+            style =
+                Paint.Style.STROKE
+        }
+
+
+    private val moodDetailPaint =
+        Paint(
+            Paint.ANTI_ALIAS_FLAG
+        ).apply {
+
+            strokeCap =
+                Paint.Cap.ROUND
+        }
 
     private var skinPreset =
         BugSkinPreset.DEFAULT
@@ -366,21 +382,24 @@ class GameView @JvmOverloads constructor(
 
 
             drawBugBitmap(
-                canvas =
-                    canvas,
+                canvas = canvas,
 
-                bitmap =
-                    bitmap,
+                bitmap = bitmap,
 
-                destination =
-                    destination,
+                destination = destination,
 
-                bug =
-                    bug,
+                bug = bug,
 
-                skin =
-                    resolvedSkin
+                skin = resolvedSkin
             )
+            if (
+                resolvedSkin.customEnabled &&
+                bug.type != BugType.GOLDEN
+            ) {
+
+                drawMood(canvas, destination, resolvedSkin.mood
+                )
+            }
         }
     }
 
@@ -439,10 +458,7 @@ class GameView @JvmOverloads constructor(
                     customTintPaint
                 )
 
-
-                customTintPaint
-                    .colorFilter =
-                    null
+                customTintPaint.colorFilter = null
             }
 
 
@@ -492,16 +508,105 @@ class GameView @JvmOverloads constructor(
                     gradientPaint
                 )
 
+                gradientPaint.shader = null
 
-                gradientPaint.shader =
-                    null
-
-                gradientPaint.xfermode =
-                    null
-
+                gradientPaint.xfermode = null
 
                 canvas.restoreToCount(
                     layer
+                )
+            }
+        }
+    }
+
+    private fun drawMood(
+        canvas: Canvas,
+        destination: RectF,
+        mood: BugMood
+    ) {
+
+        val width =
+            destination.width()
+
+        val height =
+            destination.height()
+
+
+        when (mood) {
+
+            BugMood.GOOD -> {
+
+                moodPaint.color =
+                    Color.rgb(76, 175, 80)
+
+
+                moodPaint.strokeWidth =
+                    (width * 0.06f).coerceAtLeast(3f)
+
+                canvas.drawOval(
+                    destination,
+                    moodPaint
+                )
+            }
+
+
+            BugMood.EVIL -> {
+
+                val evilColor =
+                    Color.rgb(244, 67, 54)
+
+                moodPaint.color =
+                    evilColor
+
+                moodPaint.strokeWidth =
+                    (width * 0.07f).coerceAtLeast(3f)
+
+
+                canvas.drawOval(
+                    destination,
+                    moodPaint
+                )
+
+
+                moodDetailPaint.color =
+                    evilColor
+
+
+                moodDetailPaint.strokeWidth =
+                    (width * 0.05f ).coerceAtLeast(3f)
+
+                val centerX =
+                    destination.centerX()
+
+                val centerY =
+                    destination.centerY()
+
+
+                canvas.drawLine(
+
+                    centerX - width * 0.20f,
+
+                    centerY - height * 0.16f,
+
+                    centerX - width * 0.05f,
+
+                    centerY - height * 0.06f,
+
+                    moodDetailPaint
+                )
+
+
+                canvas.drawLine(
+
+                    centerX + width * 0.20f,
+
+                    centerY - height * 0.16f,
+
+                    centerX + width * 0.05f,
+
+                    centerY - height * 0.06f,
+
+                    moodDetailPaint
                 )
             }
         }
