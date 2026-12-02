@@ -767,9 +767,23 @@ class GameView @JvmOverloads constructor(
 
     override fun onDetachedFromWindow() {
 
-        running = false
+        pauseGame()
 
         super.onDetachedFromWindow()
+    }
+
+    fun pauseGame() {
+
+        running = false
+    }
+
+    fun resumeGame() {
+
+        lastFrameTime = System.nanoTime()
+
+        running = true
+
+        invalidate()
     }
 
     fun setTilt(

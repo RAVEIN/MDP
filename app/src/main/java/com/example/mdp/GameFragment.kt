@@ -408,6 +408,18 @@ class GameFragment : Fragment(R.layout.fragment_game), SensorEventListener {
 
     override fun onPause() {
 
+        if (
+            ::gameView.isInitialized &&
+            gameViewModel.isRoundRunning
+        ) {
+
+            gameViewModel.saveBugs(
+                gameView.getBugsSnapshot()
+            )
+
+            gameView.pauseGame()
+        }
+
         sensorManager.unregisterListener(this)
 
         gameView.resetTilt()
@@ -420,9 +432,11 @@ class GameFragment : Fragment(R.layout.fragment_game), SensorEventListener {
         super.onResume()
 
         if (
-            ::gameView.isInitialized
+            ::gameView.isInitialized &&
+            gameViewModel.isRoundRunning
         ) {
-            applyActiveBugSkin()
+
+            gameView.resumeGame()
         }
 
         if (gameViewModel.tiltEnabled) {
